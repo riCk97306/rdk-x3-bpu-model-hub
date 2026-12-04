@@ -1,0 +1,13 @@
+RDK X3 BPU LLM Runtime & Pre-Compiled Models
+Copyright 2026 Contributors
+
+This product includes runtime code and quantized model artifacts derived from:
+
+1. Qwen/Qwen2.5-0.5B-Instruct (Alibaba Cloud)
+   Licensed under the Apache License, Version 2.0.
+   https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct
+
+2. D-Robotics RDK X3 (`bernoulli2` BPU) & Horizon OpenExplorer DNN Runtime (`libdnn`)
+   Runtime headers/libraries (`hb_dnn.h`, `hb_sys.h`, `libdnn`) are provided by
+   the D-Robotics RDK X3 Ubuntu system image.
+

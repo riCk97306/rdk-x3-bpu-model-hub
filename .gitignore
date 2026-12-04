@@ -1,0 +1,20 @@
+# Compiled binary weights & BPU subgraphs (distributed via GitHub Releases)
+*.bin
+*.onnx
+*.pt
+*.pth
+*.gguf
+*.tar.gz
+*.zip
+**/bin/
+**/weights_rdk/
+**/build/
+**/chats/
+*.db
+*.pem
+*.key
+__pycache__/
+*.pyc
+*.log*
+.DS_Store
+
