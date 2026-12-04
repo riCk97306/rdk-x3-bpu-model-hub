@@ -166,3 +166,8 @@ This repository is organized under `models/` to host multiple ready-to-run RDK X
 
 See [CHANGELOG.md](CHANGELOG.md) for the full milestone history.
 
+---
+
+## License
+This project and runtime code are licensed under the **Apache License 2.0** — see [LICENSE](LICENSE) and [NOTICE](NOTICE) for full terms and third-party attributions.
+
