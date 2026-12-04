@@ -1,0 +1,46 @@
+{
+  "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cuda",
+  "dtype": "torch.float16",
+  "arc_easy_full": {
+    "accuracy_pct": 59.76,
+    "correct": 1420,
+    "total": 2376
+  },
+  "arc_challenge_full": {
+    "accuracy_pct": 33.36,
+    "correct": 391,
+    "total": 1172
+  },
+  "hellaswag_500": {
+    "accuracy_pct": 45.4,
+    "correct": 227,
+    "total": 500
+  },
+  "hellaswag_full": {
+    "accuracy_pct": 49.66,
+    "correct": 4987,
+    "total": 10042
+  },
+  "wikitext2_48chunks": {
+    "perplexity": 18.0751,
+    "tokens_evaluated": 24528
+  },
+  "wikitext2_full_test": {
+    "perplexity": 13.6521,
+    "tokens_evaluated": 299078
+  },
+  "gsm8k_200": {
+    "accuracy_pct": 45.5,
+    "correct": 91,
+    "total": 200,
+    "avg_gen_tokens": 293.2
+  },
+  "gsm8k_full": {
+    "accuracy_pct": 41.93,
+    "correct": 553,
+    "total": 1319,
+    "avg_gen_tokens": 298.1
+  },
+  "elapsed_s": 5183.3
+}

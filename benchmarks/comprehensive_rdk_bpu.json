@@ -1,0 +1,88 @@
+{
+  "hardware_rdk": {
+    "llamacpp_fp16": {
+      "peak_rss_mb": 1375.11,
+      "pp64_tok_s": 8.07,
+      "ttft_64_ms": 7935.24,
+      "pp128_tok_s": 8.25,
+      "ttft_128_ms": 15509.27,
+      "tg64_tok_s": 3.62,
+      "decode_ms_per_tok": 276.24
+    },
+    "llamacpp_q8_0": {
+      "peak_rss_mb": 1462.49,
+      "pp64_tok_s": 20.99,
+      "ttft_64_ms": 3048.4,
+      "pp128_tok_s": 21.02,
+      "ttft_128_ms": 6090.06,
+      "tg64_tok_s": 12.39,
+      "decode_ms_per_tok": 80.71
+    },
+    "llamacpp_q4_0": {
+      "peak_rss_mb": 1056.49,
+      "pp64_tok_s": 35.04,
+      "ttft_64_ms": 1826.51,
+      "pp128_tok_s": 35.19,
+      "ttft_128_ms": 3637.08,
+      "tg64_tok_s": 15.77,
+      "decode_ms_per_tok": 63.41
+    },
+    "bpu_s1_hybrid": {
+      "pp64_tok_s": 13.87,
+      "ttft_64_ms": 4614.7,
+      "pp128_tok_s": 13.63,
+      "ttft_128_ms": 9391.18,
+      "tg64_tok_s": 10.23,
+      "decode_ms_per_tok": 97.71,
+      "peak_rss_mb": 267.89
+    },
+    "bpu_s8_hybrid": {
+      "pp64_tok_s": 57.57,
+      "ttft_64_ms": 1111.7,
+      "pp128_tok_s": 56.55,
+      "ttft_128_ms": 2263.57,
+      "tg64_tok_s": 8.43,
+      "decode_ms_per_tok": 118.58,
+      "peak_rss_mb": 275.21
+    },
+    "bpu_s64": {
+      "pp64_tok_s": 149.1,
+      "ttft_64_ms": 429.24,
+      "pp128_tok_s": 135.73,
+      "ttft_128_ms": 943.07,
+      "tg64_tok_s": null,
+      "decode_ms_per_tok": null,
+      "peak_rss_mb": 267.65
+    }
+  },
+  "accuracy_rdk": {
+    "wikitext2_s64": {
+      "perplexity": 26.7293,
+      "tokens_evaluated": 24528,
+      "elapsed_s": 791.8
+    },
+    "wikitext2_s8_hybrid": {
+      "perplexity": 24.5713,
+      "tokens_evaluated": 24528,
+      "elapsed_s": 1065.4
+    },
+    "arc_easy_full_s64": {
+      "accuracy_pct": 57.79,
+      "correct": 1373,
+      "total": 2376,
+      "elapsed_s": 4491.7
+    },
+    "arc_challenge_full_s64": {
+      "accuracy_pct": 30.55,
+      "correct": 358,
+      "total": 1172,
+      "elapsed_s": 2563.2
+    },
+    "hellaswag_500_s64": {
+      "accuracy_pct": 42.8,
+      "correct": 214,
+      "total": 500,
+      "elapsed_s": 1658.9
+    }
+  }
+}
