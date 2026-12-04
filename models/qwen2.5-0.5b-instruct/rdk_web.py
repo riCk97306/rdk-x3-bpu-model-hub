@@ -966,6 +966,7 @@ def ensure_self_signed_cert(cert_dir: Path, ips: List[str]) -> Optional[ssl.SSLC
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
             )
+            os.chmod(key_p, 0o600)
         except Exception:
             return None
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
@@ -1276,6 +1277,8 @@ def make_handler(db: ChatDatabase, mgr: EngineManager):
 
         def _read_json(self) -> Dict:
             ln = int(self.headers.get("Content-Length", "0"))
+            if ln < 0 or ln > 1_048_576:
+                raise ValueError("Payload too large")
             raw = self.rfile.read(ln) if ln > 0 else b"{}"
             return json.loads(raw.decode("utf-8"))
 

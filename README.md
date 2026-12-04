@@ -117,6 +117,7 @@ cmake --build build -j4
 ### 3. Launch ChatGPT-Style LAN Web UI or Terminal CLI
 ```bash
 # LAN Web Chat UI (HTTP + self-signed HTTPS on port 8080, chats saved to chats/history.db)
+# Note: --host 0.0.0.0 is intended for trusted private LANs; use --host 127.0.0.1 (+ SSH tunnel) on untrusted networks.
 python3 rdk_web.py --host 0.0.0.0 --port 8080
 
 # Or Offline Terminal CLI Chat

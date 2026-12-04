@@ -90,13 +90,27 @@ def main():
         arc_path = dl_dir / fname
         download_file(f"{base_url}/{fname}", arc_path)
         if fname in sums:
-            h = hashlib.sha256(arc_path.read_bytes()).hexdigest().lower()
+            sha = hashlib.sha256()
+            with open(arc_path, "rb") as f:
+                for blk in iter(lambda: f.read(4 * 1024 * 1024), b""):
+                    sha.update(blk)
+            h = sha.hexdigest().lower()
             if h != sums[fname]:
                 raise RuntimeError(f"SHA256 mismatch for {fname}: got {h}, expected {sums[fname]}")
             print(f"  Verified SHA256 for {fname}")
         print(f"  Extracting {fname}...")
         with tarfile.open(arc_path, "r:gz") as tf:
-            tf.extractall(here)
+            base_resolved = here.resolve()
+            for m in tf.getmembers():
+                if m.issym() or m.islnk():
+                    raise RuntimeError(f"Refusing symlink/hardlink in archive: {m.name}")
+                target_p = (base_resolved / m.name).resolve()
+                if os.path.commonpath([str(base_resolved), str(target_p)]) != str(base_resolved):
+                    raise RuntimeError(f"Refusing path traversal in archive: {m.name}")
+            if hasattr(tarfile, "data_filter"):
+                tf.extractall(here, filter="data")
+            else:
+                tf.extractall(here)
         if not args.keep_archives:
             arc_path.unlink()
 
